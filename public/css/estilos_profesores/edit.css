@@ -1,0 +1,396 @@
+/* ==================== VARIABLES Y ESTILOS BASE ==================== */
+:root {
+  /* Colores principales */
+  --primary-blue: #4facfe;
+  --secondary-blue: #00f2fe;
+  --primary-green: #43e97b;
+  --dark-blue: #2c3e50;
+  
+  /* Escala de grises */
+  --light-gray: #f8f9fa;
+  --medium-gray: #e9ecef;
+  --dark-gray: #495057;
+  --white: #ffffff;
+  
+  /* Colores adicionales */
+  --orange: #fd7e14;
+  --purple: #6f42c1;
+  --red: #dc3545;
+}
+
+/* FONDO DIAGONAL TRANSPARENTE - VERSIÓN FUNCIONAL */
+body {
+  position: relative;
+  overflow-x: hidden;
+  background-color: var(--light-gray);
+}
+
+/* ==================== DIAGONAL COLORIDA ==================== */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    135deg, 
+    rgba(79, 172, 254, 0.6) 0%,    /* Azul super visible */
+    rgba(0, 242, 254, 0.6) 50%,    /* Turquesa neon */
+    rgba(67, 233, 123, 0.6) 100%   /* Verde fluorescente */
+  );
+  z-index: -1;
+  clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+  transform: skewX(-15deg);
+  transform-origin: top right;
+  backdrop-filter: blur(0.5px);
+  opacity: 1;
+  pointer-events: none;
+  mix-blend-mode: multiply; /* Mezcla de colores más intensa */
+}
+
+/* Contenido principal con transparencia */
+.geproc-main {
+  position: relative;
+  z-index: 1;
+  background-color: rgba(248, 249, 250, 0.7); /* Más transparente aún */
+  flex: 1;
+  padding: 1.5rem 0;
+  border-left: 1px solid rgba(255,255,255,0.8); /* Borde blanco para contraste */
+}
+
+
+/* ==================== ESTRUCTURA PRINCIPAL ==================== */
+.geproc-header {
+  background-color: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  padding: 0.7rem 2rem;
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  height: 70px;
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.img-logo {
+  height: 40px;
+  width: auto;
+  margin-right: 15px;
+  object-fit: contain;
+  opacity: 0.9;
+}
+
+.system-title {
+  color: var(--dark-blue);
+  font-size: 1.8rem;
+  font-weight: 700;
+  background: linear-gradient(to right, var(--primary-blue), var(--secondary-blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-right: auto;
+}
+
+
+/* ==================== USER INFO ==================== */
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.user-name {
+  font-weight: 600;
+  color: var(--dark-gray);
+  font-size: 0.9rem;
+}
+
+.user-avatar {
+  font-size: 1.8rem;
+  color: var(--primary-blue);
+  display: flex;
+  align-items: center;
+}
+
+.logout-form {
+  margin-left: 0.8rem;
+}
+
+.logout-btn {
+  background: rgba(231, 76, 60, 0.1);
+  color: var(--red);
+  border: none;
+  border-radius: 20px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+  background: rgba(231, 76, 60, 0.2);
+  transform: translateY(-1px);
+}
+
+/* ==================== MAIN CONTENT ==================== */
+.container.compact-form {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ==================== EDIT HEADER ==================== */
+.edit-professor-header {
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.edit-title {
+  color: var(--dark-blue);
+  font-weight: 700;
+  margin-bottom: 0.3rem;
+  font-size: 1.6rem;
+}
+
+.edit-description {
+  color: var(--dark-gray);
+  font-size: 0.95rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+/* ==================== EDIT CARD ==================== */
+.edit-card {
+  border: none;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+}
+
+.edit-card .card-header {
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.8rem 1.2rem;
+}
+
+.edit-card .card-body {
+  padding: 1.5rem;
+}
+
+/* ==================== FORM STYLES ==================== */
+.form-label {
+  font-weight: 600;
+  color: var(--dark-blue);
+  margin-bottom: 0.4rem;
+  display: block;
+  font-size: 0.85rem;
+}
+
+.form-control, .form-select {
+  border-radius: 5px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #ced4da;
+  transition: all 0.3s ease;
+  font-size: 0.85rem;
+  height: calc(1.8em + 0.75rem + 2px);
+}
+
+.form-control:focus, .form-select:focus {
+  border-color: var(--primary-blue);
+  box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+}
+
+.input-group-sm .input-group-text {
+  padding: 0.4rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.input-group-text {
+  background-color: var(--light-blue);
+  color: var(--dark-blue);
+  border: 1px solid #ced4da;
+  border-right: none;
+}
+
+.input-group .form-control {
+  border-left: none;
+}
+
+/* ==================== BUTTONS ==================== */
+.btn-back {
+  background-color: var(--medium-gray);
+  color: var(--dark-gray);
+  border: none;
+  border-radius: 5px;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.btn-back:hover {
+  background-color: #d6d8db;
+  transform: translateY(-2px);
+}
+
+.btn-save {
+  background-color: var(--primary-blue);
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.btn-save:hover {
+  background-color: var(--secondary-blue);
+  transform: translateY(-2px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* ==================== INFO SECTION ==================== */
+.edit-info-section {
+  margin-bottom: 1.5rem;
+}
+
+.info-card {
+  border: none;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.info-card .card-header {
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.7rem 1rem;
+}
+
+.info-card .card-body {
+  padding: 1rem;
+}
+
+.info-list {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 0;
+}
+
+.info-list li {
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+/* ==================== ALERTS ==================== */
+.alert {
+  border-radius: 6px;
+  padding: 0.8rem 1rem;
+  font-size: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.alert-success {
+  background-color: rgba(46, 204, 113, 0.1);
+  border-color: rgba(46, 204, 113, 0.2);
+  color: #27ae60;
+}
+
+.alert-danger {
+  background-color: rgba(231, 76, 60, 0.1);
+  border-color: rgba(231, 76, 60, 0.2);
+  color: #c0392b;
+}
+
+.alert i {
+  font-size: 1rem;
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+@media (max-width: 992px) {
+  .edit-title {
+    font-size: 1.5rem;
+  }
+  
+  .edit-description {
+    font-size: 0.9rem;
+  }
+  
+  .edit-card .card-body {
+    padding: 1.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .geproc-header {
+    padding: 0.7rem 1rem;
+  }
+  
+  .system-title {
+    font-size: 1.3rem;
+  }
+  
+  .user-name {
+    display: none;
+  }
+  
+  .logout-btn span {
+    display: none;
+  }
+  
+  .logout-btn i {
+    margin-right: 0;
+  }
+  
+  .edit-title {
+    font-size: 1.4rem;
+  }
+  
+  .edit-card .card-header {
+    font-size: 0.95rem;
+  }
+
+  .container.compact-form {
+    padding: 0 1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .edit-card .card-body {
+    padding: 1rem;
+  }
+  
+  .btn-back, .btn-save {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+  }
+  
+  .form-control, .form-select {
+    padding: 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .info-list li {
+    font-size: 0.8rem;
+  }
+}
